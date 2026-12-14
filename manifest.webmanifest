@@ -1,0 +1,17 @@
+{
+  "name": "AMPS · Allenamento, Massa, Postura, Sci",
+  "short_name": "AMPS",
+  "description": "Accendi i tuoi muscoli: allenati a casa, senza pesi, con un allenatore 3D. Allenamento, massa, postura e sci.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
