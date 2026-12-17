@@ -1,5 +1,5 @@
 // Service worker: dopo la prima apertura online, l'app installata funziona anche senza rete.
-const CACHE = 'amps-v3'
+const CACHE = 'amps-v4'
 // modello del controllo tecnica: si salva al primo uso, poi funziona offline
 const VISIONE = 'amps-visione-1'
 const FILE = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icona-192.png', './icona-512.png', './icona-maskable-512.png']
