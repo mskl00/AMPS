@@ -1,5 +1,5 @@
 // Service worker: dopo la prima apertura online, l'app installata funziona anche senza rete.
-const CACHE = 'amps-v7'
+const CACHE = 'amps-v8'
 // modello del controllo tecnica: si salva al primo uso, poi funziona offline
 const VISIONE = 'amps-visione-1'
 // frasi registrate della voce guida: si salvano man mano che servono
