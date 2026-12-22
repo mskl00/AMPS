@@ -1,6 +1,6 @@
 // Service worker: dopo la prima apertura online, l'app installata funziona anche senza rete.
 // stessa versione di package.json: cambiandola, i telefoni scaricano l'app nuova (lo controlla src/versione.test.ts)
-const CACHE = 'amps-1.12.0'
+const CACHE = 'amps-1.12.1'
 // modello del controllo tecnica: si salva al primo uso, poi funziona offline
 const VISIONE = 'amps-visione-1'
 // frasi registrate della voce guida: si salvano man mano che servono. Cambiare numero se si registra di nuovo con un'altra voce
@@ -21,8 +21,10 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((r) => {
+          // una pagina d'errore del sito non deve prendere il posto dell'app salvata
+          if (!r.ok) return caches.match('./index.html').then((salvata) => salvata || r)
           const copia = r.clone()
-          caches.open(CACHE).then((c) => c.put('./index.html', copia))
+          e.waitUntil(caches.open(CACHE).then((c) => c.put('./index.html', copia)))
           return r
         })
         .catch(() => caches.match('./index.html')),
