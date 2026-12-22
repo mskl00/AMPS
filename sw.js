@@ -1,10 +1,11 @@
 // Service worker: dopo la prima apertura online, l'app installata funziona anche senza rete.
-const CACHE = 'amps-v9'
+// stessa versione di package.json: cambiandola, i telefoni scaricano l'app nuova (lo controlla src/versione.test.ts)
+const CACHE = 'amps-1.12.0'
 // modello del controllo tecnica: si salva al primo uso, poi funziona offline
 const VISIONE = 'amps-visione-1'
-// frasi registrate della voce guida: si salvano man mano che servono
-const VOCE = 'amps-voce-1'
-const FILE = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icona-192.png', './icona-512.png', './icona-maskable-512.png']
+// frasi registrate della voce guida: si salvano man mano che servono. Cambiare numero se si registra di nuovo con un'altra voce
+const VOCE = 'amps-voce-2'
+const FILE = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icona-192.png', './icona-512.png', './icona-maskable-512.png', './voce/indice.json']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()))
