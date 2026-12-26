@@ -1,6 +1,6 @@
 // Service worker: dopo la prima apertura online, l'app installata funziona anche senza rete.
 // stessa versione di package.json: cambiandola, i telefoni scaricano l'app nuova (lo controlla src/versione.test.ts)
-const CACHE = 'amps-1.17.0'
+const CACHE = 'amps-1.17.1'
 // modello del controllo tecnica: si salva al primo uso, poi funziona offline
 const VISIONE = 'amps-visione-1'
 // frasi registrate della voce guida: si salvano man mano che servono. Cambiare numero se si registra di nuovo con un'altra voce
